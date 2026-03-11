@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Payment Integrtion</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+
+
+</head>
+
+<body>
+    <header>
+        <h1>Online Course Payment System</h1>
+        <p>Select a Course and Start Learning</p>
+    </header>
+    <div class="course-container">
+        {% for course in courses %}
+        <div class="course-card">
+
+            <h2>{{ course.name }}</h2>
+
+            <p>{{ course.desc }}</p>
+
+            <h3>₹{{ course.price }}</h3>
+
+             <a href="{% url 'course_detail' course.name %}">
+                <button>Buy Now</button>
+            </a>
+        </div>
+
+        {% endfor %}
+
+
+    </div>
+</body>
+
+</html>

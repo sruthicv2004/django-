@@ -1,0 +1,31 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Details</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="course-detail-container">
+
+    <div class="course-box">
+
+        <h2>{{ course.name }}</h2>
+
+        <p class="description">{{ course.desc }}</p>
+
+        <p class="price">Price: ₹{{ course.price }}</p>
+
+        <a href="{% url 'payment' course.name %}">
+            <button class="pay-btn">Proceed to Payment</button>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
